@@ -10,8 +10,8 @@ Before changing code:
 
 1. Read `AGENTS.md`, `.github/copilot-instructions.md`, the applicable
    requirements, architecture, and ADRs.
-2. Read `.github/skills/weather-ui-design/SKILL.md`.
-3. Read `.github/skills/accessible-weather-flyouts/SKILL.md` when the feature
+2. Read `.github/skills/ui-design/SKILL.md`.
+3. Read `.github/skills/accessible-flyouts/SKILL.md` when the feature
    includes a dropdown, menu, combobox, picker, or filter.
 4. Inspect the existing React components and CSS before introducing a helper or
    component.

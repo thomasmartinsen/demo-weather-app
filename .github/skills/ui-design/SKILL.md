@@ -1,9 +1,9 @@
 ---
-name: weather-ui-design
+name: ui-design
 description: Use when designing or implementing weather app React UI, including forecast cards, charts, controls, switches, location controls, navigation, forms, loading states, empty states, errors, and responsive layouts. Encodes the app's incumbent visual language and product constraints.
 ---
 
-# Weather UI Design
+# UI Design
 
 Use this skill for new or changed UI in `frontend/src`. Preserve the existing
 application identity; do not introduce a competing visual system.
@@ -38,8 +38,12 @@ Its visual authority is the implemented React and CSS:
   must have both dark and light definitions when they affect color.
 - Prefer the current light-surface/card treatment in the active color scheme.
   Use borders before adding a heavy shadow.
-- Keep section headings and labels concise. Preserve scanability and a compact
-  hierarchy; do not inflate headings or add ornamental copy.
+- Keep section headings and labels concise. Do not add a visible label when a
+  component's purpose is already immediately clear from its icon, value,
+  placement, or familiar pattern; avoid redundant label text. Add a concise
+  visible label when its purpose is ambiguous or context-dependent. Preserve
+  scanability and a compact hierarchy; do not inflate headings or add
+  ornamental copy.
 - Keep new controls compact, rounded, clearly named, and keyboard operable.
   Prefer a familiar, illustrative icon instead of a visible text label when it
   makes the action or state immediately clear in context. Keep a concise visible
@@ -54,9 +58,10 @@ Its visual authority is the implemented React and CSS:
   - An iOS-style pill track and circular thumb for a true on/off switch.
 - Use a clear icon without a visible label when it is illustrative enough to
   identify a familiar action or state in context. Pair it with a concise visible
-  label when recognition is uncertain; always provide an accessible name for
-  icon-only controls. Keep values and choices readable rather than replacing
-  them with an icon that does not identify them clearly.
+  label when recognition is uncertain. Icon-only controls still need a stable
+  accessible name, even when visible label text is unnecessary. Keep values and
+  choices readable rather than replacing them with an icon that does not
+  identify them clearly.
 - Keep loading, empty, and error states quiet and inline. Do not replace useful
   content or imply that a failed request succeeded.
 - Animate only state changes that help comprehension. Do not add continuous or

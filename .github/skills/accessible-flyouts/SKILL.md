@@ -1,9 +1,9 @@
 ---
-name: accessible-weather-flyouts
+name: accessible-flyouts
 description: Use when implementing dropdowns, selects, menus, comboboxes, filters, or location pickers in the weather app. Enforces the minimal flyout design and WCAG AA keyboard interaction rules selected for the app.
 ---
 
-# Accessible Weather Flyouts
+# Accessible Flyouts
 
 Use this skill for every dropdown-like control in `frontend/src`.
 
@@ -20,7 +20,7 @@ Use this skill for every dropdown-like control in `frontend/src`.
 - Use a compact segmented control instead of a flyout for two to four visible,
   mutually exclusive values, including the Fahrenheit/Celsius unit picker.
   Follow the "Switches and segmented controls" rules in the
-  `weather-ui-design` skill.
+  `ui-design` skill.
 - Use an iOS-style on/off switch for a true binary setting. Do not use a switch
   to select one of two unrelated values.
 
