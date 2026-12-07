@@ -22,7 +22,7 @@ flowchart LR
 
 | Component | Responsibility | Depends on |
 |---|---|---|
-| `frontend` | Renders forecasts, unit controls, refresh, loading, and error states | `MyApp1.Server` during development |
+| `frontend` | Renders forecasts, unit and theme controls, refresh, loading, and error states | `MyApp1.Server` during development |
 | `MyApp1.Server` | Generates synthetic forecasts and serves the built frontend in a published container | Redis, Aspire service defaults |
 | `MyApp1.AppHost` | Starts and connects the frontend, server, and Redis | Aspire resources and project references |
 | Redis `cache` | Caches weather endpoint output for five seconds | Container runtime |
@@ -45,6 +45,8 @@ container's `wwwroot`; the server hosts both the API and static files.
 - Internal boundary: Aspire-injected service discovery and Redis connectivity.
 - Data classification: generated demo data only; no personal or production data.
 - Authentication and authorization: none; this is currently a local demo.
+- Browser storage holds the user's theme preference locally; it is not sent to
+  the server.
 
 ## Important constraints
 

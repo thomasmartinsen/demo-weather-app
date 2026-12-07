@@ -9,30 +9,41 @@ interface WeatherForecast {
   summary: string
 }
 
+type Theme = 'light' | 'dark'
+
 function App() {
   const [weatherData, setWeatherData] = useState<WeatherForecast[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [useCelsius, setUseCelsius] = useState(false)
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+  const [themePreference, setThemePreference] = useState<{
+    theme: Theme
+    storageUnavailable: boolean
+  }>(() => {
     try {
       const savedTheme = window.localStorage.getItem('weather-app-theme')
-      return savedTheme === 'dark' ? 'dark' : 'light'
-    } catch {
-      return 'light'
+      return { theme: savedTheme === 'dark' ? 'dark' : 'light', storageUnavailable: false }
+    } catch (err) {
+      console.error('Unable to read theme preference:', err)
+      return { theme: 'light', storageUnavailable: true }
     }
   })
+  const { theme, storageUnavailable } = themePreference
 
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme
     document.documentElement.style.colorScheme = theme
-
-    try {
-      window.localStorage.setItem('weather-app-theme', theme)
-    } catch {
-      console.error('Unable to persist theme preference')
-    }
   }, [theme])
+
+  const selectTheme = (nextTheme: Theme) => {
+    try {
+      window.localStorage.setItem('weather-app-theme', nextTheme)
+      setThemePreference({ theme: nextTheme, storageUnavailable: false })
+    } catch (err) {
+      console.error('Unable to persist theme preference:', err)
+      setThemePreference({ theme: nextTheme, storageUnavailable: true })
+    }
+  }
 
   const fetchWeatherForecast = async () => {
     setLoading(true)
@@ -71,8 +82,7 @@ function App() {
     <div className="app-container">
       <header className="app-header">
         <div className="theme-control">
-          <span className="theme-label" id="theme-label">Theme</span>
-          <fieldset className="toggle-switch theme-toggle" aria-labelledby="theme-label">
+          <fieldset className="toggle-switch theme-toggle">
             <legend className="visually-hidden">Theme</legend>
             <label className="toggle-option">
               <input
@@ -81,7 +91,7 @@ function App() {
                 name="theme"
                 value="light"
                 checked={theme === 'light'}
-                onChange={() => setTheme('light')}
+                onChange={() => selectTheme('light')}
               />
               <span>Light</span>
             </label>
@@ -92,7 +102,7 @@ function App() {
                 name="theme"
                 value="dark"
                 checked={theme === 'dark'}
-                onChange={() => setTheme('dark')}
+                onChange={() => selectTheme('dark')}
               />
               <span>Dark</span>
             </label>
@@ -109,6 +119,11 @@ function App() {
         </a>
         <h1 className="app-title">Aspire Starter</h1>
         <p className="app-subtitle">Modern distributed application development</p>
+        {storageUnavailable && (
+          <p className="theme-error" role="status">
+            Theme preference is unavailable in this browser; changes may not be saved.
+          </p>
+        )}
       </header>
 
       <main className="main-content">

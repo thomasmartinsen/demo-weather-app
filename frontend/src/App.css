@@ -9,6 +9,8 @@
   --text-tertiary: #4a5568;
   --accent-gradient-start: #5b6fd8;
   --accent-gradient-end: #6b46a3;
+  --action-gradient-start: #4659b0;
+  --action-gradient-end: #633b91;
   --weather-card-bg: rgba(255, 255, 255, 0.9);
   --weather-card-border: rgba(102, 126, 234, 0.15);
   --section-title-color: #1a202c;
@@ -43,6 +45,8 @@
   --text-tertiary: #cbd5e0;
   --accent-gradient-start: #7c92f5;
   --accent-gradient-end: #8b5ecf;
+  --action-gradient-start: #4659b0;
+  --action-gradient-end: #633b91;
   --weather-card-bg: rgba(45, 45, 60, 0.8);
   --weather-card-border: rgba(255, 255, 255, 0.1);
   --section-title-color: #f7fafc;
@@ -113,10 +117,6 @@
   right: 2rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-  font-weight: 600;
 }
 
 .theme-toggle {
@@ -128,7 +128,7 @@
 }
 
 .theme-toggle .toggle-option:has(input:checked) {
-  background: linear-gradient(135deg, var(--accent-gradient-start) 0%, var(--accent-gradient-end) 100%);
+  background: linear-gradient(135deg, var(--action-gradient-start) 0%, var(--action-gradient-end) 100%);
   color: white;
   box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
 }
@@ -177,6 +177,12 @@
   color: var(--text-tertiary);
   margin: 0;
   font-weight: 300;
+}
+
+.theme-error {
+  color: var(--error-text);
+  font-size: 0.875rem;
+  margin: 0.5rem 0 0;
 }
 
 /* Main content */
@@ -366,7 +372,7 @@
 }
 
 .toggle-option[aria-pressed="true"] {
-  background: linear-gradient(135deg, var(--accent-gradient-start) 0%, var(--accent-gradient-end) 100%);
+  background: linear-gradient(135deg, var(--action-gradient-start) 0%, var(--action-gradient-end) 100%);
   color: white;
   box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
 }
@@ -388,7 +394,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: linear-gradient(135deg, var(--accent-gradient-start) 0%, var(--accent-gradient-end) 100%);
+  background: linear-gradient(135deg, var(--action-gradient-start) 0%, var(--action-gradient-end) 100%);
   color: white;
   border: none;
   border-radius: 0.5rem;
@@ -718,20 +724,9 @@
   }
 
   .theme-control {
-    top: 0.75rem;
-    right: 0.75rem;
-  }
-
-  .theme-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+    position: static;
+    justify-content: flex-end;
+    margin-bottom: 0.5rem;
   }
 
   .logo {
