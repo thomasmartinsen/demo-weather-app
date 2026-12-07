@@ -1,0 +1,32 @@
+name: Feature request
+description: Propose a weather app capability
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Describe the user or system outcome, not a prescribed implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Add observable, testable criteria.
+    validations:
+      required: true
+  - type: input
+    id: requirement
+    attributes:
+      label: Requirement ID
+      placeholder: REQ-WEATHER-001
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints and dependencies
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Considered alternatives
