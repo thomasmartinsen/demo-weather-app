@@ -1,6 +1,6 @@
 ---
 name: weather-ui-design
-description: Use when designing or implementing weather app React UI, including forecast cards, charts, location controls, navigation, forms, loading states, empty states, errors, and responsive layouts. Encodes the app's incumbent visual language and product constraints.
+description: Use when designing or implementing weather app React UI, including forecast cards, charts, controls, switches, location controls, navigation, forms, loading states, empty states, errors, and responsive layouts. Encodes the app's incumbent visual language and product constraints.
 ---
 
 # Weather UI Design
@@ -40,15 +40,54 @@ Its visual authority is the implemented React and CSS:
   Use borders before adding a heavy shadow.
 - Keep section headings and labels concise. Preserve scanability and a compact
   hierarchy; do not inflate headings or add ornamental copy.
-- Keep new controls visually and behaviorally consistent with `.toggle-option`
-  and `.refresh-button`: rounded, compact, clearly labeled, and keyboard
-  operable.
+- Keep new controls compact, rounded, clearly labeled, and keyboard operable.
+  Match the implemented control vocabulary:
+  - `.toggle-option` for a selected segment in a short, mutually exclusive
+    picker.
+  - `.refresh-button` for a compact primary action.
+  - An iOS-style pill track and circular thumb for a true on/off switch.
 - Use text labels with icons for unfamiliar actions. Reserve icon-only controls
   for universally understood actions and always provide an accessible name.
 - Keep loading, empty, and error states quiet and inline. Do not replace useful
   content or imply that a failed request succeeded.
 - Animate only state changes that help comprehension. Do not add continuous or
   decorative motion, and preserve `prefers-reduced-motion`.
+
+## Switches and segmented controls
+
+Choose the control from the data model, not from how often it is called a
+"switch":
+
+- Use an iOS-style pill switch for a binary setting that is either on or off.
+  Give it a continuous rounded track, a distinct circular thumb, and a short
+  horizontal thumb transition. Put a small state-related icon in the thumb or
+  at an end of the track when the icon makes the state easier to recognize.
+  Use a native checkbox or `role="switch"` with a stable accessible name and
+  an exposed on/off state.
+- Use a segmented control for two to four mutually exclusive values, such as
+  Fahrenheit/Celsius. Do not represent this choice as an on/off switch. The
+  current `.toggle-switch` and `.toggle-option` in `frontend/src` are the
+  canonical visual reference for this pattern.
+- Style segmented controls as one compact rounded track with an equal,
+  comfortable hit area for every option. The selected segment may use the
+  purple-to-blue accent fill, a subtly raised surface, and white foreground.
+  Inactive segments remain on the quiet track surface; do not render each
+  option as an independent primary button.
+- Put a concise icon or glyph inside each segment when available (for example,
+  `°F` and `°C`). Pair unfamiliar icons with visible text; universally
+  understood symbols may be icon-only if their full accessible names are
+  provided.
+- Move or reveal the selected surface within the shared track. Keep spacing
+  balanced, corners consistent with the track, and transitions brief. Do not
+  use a large shadow, wide gaps, or decorative effects around individual
+  segments.
+- Use native radio inputs or `radiogroup`/`radio` semantics for segmented
+  selectors. Support arrow-key navigation, expose the selected state, and keep
+  `:focus-visible` on the entire active option. A visible field legend or
+  accessible group label must describe what the options select.
+- Preserve at least a 44-by-44 CSS-pixel pointer target. At narrow widths, let
+  the segmented control grow to fill its available row rather than shrinking
+  the targets.
 
 ## Responsive behavior
 

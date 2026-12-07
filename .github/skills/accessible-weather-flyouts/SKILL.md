@@ -1,6 +1,6 @@
 ---
 name: accessible-weather-flyouts
-description: Use when implementing dropdowns, selects, menus, comboboxes, filters, unit pickers, or location pickers in the weather app. Enforces the minimal flyout design and WCAG AA keyboard interaction rules selected for the app.
+description: Use when implementing dropdowns, selects, menus, comboboxes, filters, or location pickers in the weather app. Enforces the minimal flyout design and WCAG AA keyboard interaction rules selected for the app.
 ---
 
 # Accessible Weather Flyouts
@@ -17,6 +17,12 @@ Use this skill for every dropdown-like control in `frontend/src`.
   semantics for action menus. Do not use menu semantics for ordinary form
   selection.
 - Use a combobox only when the user can type to find or enter a value.
+- Use a compact segmented control instead of a flyout for two to four visible,
+  mutually exclusive values, including the Fahrenheit/Celsius unit picker.
+  Follow the "Switches and segmented controls" rules in the
+  `weather-ui-design` skill.
+- Use an iOS-style on/off switch for a true binary setting. Do not use a switch
+  to select one of two unrelated values.
 
 Prefer a reusable local component when multiple flyouts share behavior. Do not
 add a package without asking the user unless it comes from Microsoft, GitHub,
@@ -57,6 +63,11 @@ Every custom flyout must:
 - Announce selection, loading, errors, and empty results through accessible
   names or status text.
 
+For segmented controls, use native radio semantics where practical. Arrow keys
+move and select within the group, the selected option is visually and
+programmatically distinguished, and every option has a comfortable 44-by-44
+CSS-pixel pointer target.
+
 Use Escape and an outside pointer interaction consistently. Do not close a
 flyout merely because focus moves within it. If tabbing out is allowed, close
 the flyout and continue normal document focus order.
@@ -71,5 +82,7 @@ Test the requested behavior plus these regressions:
 - Focus returns to the trigger after Escape or selection.
 - The panel stays aligned and usable at narrow widths.
 - Empty, loading, and failure states do not masquerade as valid selections.
+- If a segmented control changed, verify arrow-key selection, accessible
+  selected state, visible focus, and touch-target sizing.
 - `npm run lint --prefix frontend` and
   `npm run build --prefix frontend` pass.

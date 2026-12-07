@@ -4,11 +4,11 @@ title: "[Feature]: "
 labels: ["enhancement"]
 body:
   - type: textarea
-    id: summary
+    id: description
     attributes:
-      label: Feature summary
-      description: Give a concise overview of the capability being requested and the value it should provide.
-      placeholder: In one or two sentences, explain what feature is being requested.
+      label: Description
+      description: Describe in your own words what you would like to have and what value it would provide.
+      placeholder: Explain what you would like to have and how it would help.
     validations:
       required: true
   - type: textarea
