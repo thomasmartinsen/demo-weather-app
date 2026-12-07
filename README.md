@@ -6,6 +6,9 @@ checks, and OpenTelemetry wiring.
 
 > The forecast is randomly generated demo data, not a live weather service.
 
+Choose Light or Dark in the header. Light is the default, and the selected
+theme is saved in browser storage for future visits.
+
 ## Stack
 
 - React 19, TypeScript, and Vite
