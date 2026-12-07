@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useLayoutEffect } from 'react'
 import aspireLogo from '/Aspire.png'
 import './App.css'
 
@@ -9,11 +9,41 @@ interface WeatherForecast {
   summary: string
 }
 
+type Theme = 'light' | 'dark'
+
 function App() {
   const [weatherData, setWeatherData] = useState<WeatherForecast[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [useCelsius, setUseCelsius] = useState(false)
+  const [themePreference, setThemePreference] = useState<{
+    theme: Theme
+    storageUnavailable: boolean
+  }>(() => {
+    try {
+      const savedTheme = window.localStorage.getItem('weather-app-theme')
+      return { theme: savedTheme === 'dark' ? 'dark' : 'light', storageUnavailable: false }
+    } catch (err) {
+      console.error('Unable to read theme preference:', err)
+      return { theme: 'light', storageUnavailable: true }
+    }
+  })
+  const { theme, storageUnavailable } = themePreference
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document.documentElement.style.colorScheme = theme
+  }, [theme])
+
+  const selectTheme = (nextTheme: Theme) => {
+    try {
+      window.localStorage.setItem('weather-app-theme', nextTheme)
+      setThemePreference({ theme: nextTheme, storageUnavailable: false })
+    } catch (err) {
+      console.error('Unable to persist theme preference:', err)
+      setThemePreference({ theme: nextTheme, storageUnavailable: true })
+    }
+  }
 
   const fetchWeatherForecast = async () => {
     setLoading(true)
@@ -51,6 +81,33 @@ function App() {
   return (
     <div className="app-container">
       <header className="app-header">
+        <div className="theme-control">
+          <fieldset className="toggle-switch theme-toggle">
+            <legend className="visually-hidden">Theme</legend>
+            <label className="toggle-option">
+              <input
+                className="visually-hidden"
+                type="radio"
+                name="theme"
+                value="light"
+                checked={theme === 'light'}
+                onChange={() => selectTheme('light')}
+              />
+              <span>Light</span>
+            </label>
+            <label className="toggle-option">
+              <input
+                className="visually-hidden"
+                type="radio"
+                name="theme"
+                value="dark"
+                checked={theme === 'dark'}
+                onChange={() => selectTheme('dark')}
+              />
+              <span>Dark</span>
+            </label>
+          </fieldset>
+        </div>
         <a 
           href="https://aspire.dev" 
           target="_blank" 
@@ -62,6 +119,11 @@ function App() {
         </a>
         <h1 className="app-title">Aspire Starter</h1>
         <p className="app-subtitle">Modern distributed application development</p>
+        {storageUnavailable && (
+          <p className="theme-error" role="status">
+            Theme preference is unavailable in this browser; changes may not be saved.
+          </p>
+        )}
       </header>
 
       <main className="main-content">
