@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useLayoutEffect } from 'react'
 import aspireLogo from '/Aspire.png'
 import './App.css'
 
@@ -14,6 +14,25 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [useCelsius, setUseCelsius] = useState(false)
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      const savedTheme = window.localStorage.getItem('weather-app-theme')
+      return savedTheme === 'dark' ? 'dark' : 'light'
+    } catch {
+      return 'light'
+    }
+  })
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document.documentElement.style.colorScheme = theme
+
+    try {
+      window.localStorage.setItem('weather-app-theme', theme)
+    } catch {
+      console.error('Unable to persist theme preference')
+    }
+  }, [theme])
 
   const fetchWeatherForecast = async () => {
     setLoading(true)
@@ -51,6 +70,34 @@ function App() {
   return (
     <div className="app-container">
       <header className="app-header">
+        <div className="theme-control">
+          <span className="theme-label" id="theme-label">Theme</span>
+          <fieldset className="toggle-switch theme-toggle" aria-labelledby="theme-label">
+            <legend className="visually-hidden">Theme</legend>
+            <label className="toggle-option">
+              <input
+                className="visually-hidden"
+                type="radio"
+                name="theme"
+                value="light"
+                checked={theme === 'light'}
+                onChange={() => setTheme('light')}
+              />
+              <span>Light</span>
+            </label>
+            <label className="toggle-option">
+              <input
+                className="visually-hidden"
+                type="radio"
+                name="theme"
+                value="dark"
+                checked={theme === 'dark'}
+                onChange={() => setTheme('dark')}
+              />
+              <span>Dark</span>
+            </label>
+          </fieldset>
+        </div>
         <a 
           href="https://aspire.dev" 
           target="_blank" 

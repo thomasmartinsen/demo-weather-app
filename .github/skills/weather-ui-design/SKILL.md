@@ -40,14 +40,23 @@ Its visual authority is the implemented React and CSS:
   Use borders before adding a heavy shadow.
 - Keep section headings and labels concise. Preserve scanability and a compact
   hierarchy; do not inflate headings or add ornamental copy.
-- Keep new controls compact, rounded, clearly labeled, and keyboard operable.
+- Keep new controls compact, rounded, clearly named, and keyboard operable.
+  Prefer a familiar, illustrative icon instead of a visible text label when it
+  makes the action or state immediately clear in context. Keep a concise visible
+  label when an icon could be ambiguous, unfamiliar, or dependent on context.
+  Icon-only controls must still have a stable accessible name. Mark decorative
+  icons as hidden from assistive technology, and reuse existing icon assets or
+  patterns rather than adding an icon package.
   Match the implemented control vocabulary:
   - `.toggle-option` for a selected segment in a short, mutually exclusive
     picker.
   - `.refresh-button` for a compact primary action.
   - An iOS-style pill track and circular thumb for a true on/off switch.
-- Use text labels with icons for unfamiliar actions. Reserve icon-only controls
-  for universally understood actions and always provide an accessible name.
+- Use a clear icon without a visible label when it is illustrative enough to
+  identify a familiar action or state in context. Pair it with a concise visible
+  label when recognition is uncertain; always provide an accessible name for
+  icon-only controls. Keep values and choices readable rather than replacing
+  them with an icon that does not identify them clearly.
 - Keep loading, empty, and error states quiet and inline. Do not replace useful
   content or imply that a failed request succeeded.
 - Animate only state changes that help comprehension. Do not add continuous or
@@ -73,10 +82,11 @@ Choose the control from the data model, not from how often it is called a
   purple-to-blue accent fill, a subtly raised surface, and white foreground.
   Inactive segments remain on the quiet track surface; do not render each
   option as an independent primary button.
-- Put a concise icon or glyph inside each segment when available (for example,
-  `°F` and `°C`). Pair unfamiliar icons with visible text; universally
-  understood symbols may be icon-only if their full accessible names are
-  provided.
+- Put a concise icon or glyph inside each segment when it clearly distinguishes
+  the choice (for example, `°F` and `°C`). Pair ambiguous or unfamiliar icons
+  with visible text; clear symbols may stand alone when their full accessible
+  names are provided. Keep each option's value recognizable without relying on
+  color alone.
 - Move or reveal the selected surface within the shared track. Keep spacing
   balanced, corners consistent with the track, and transitions brief. Do not
   use a large shadow, wide gaps, or decorative effects around individual
@@ -99,7 +109,8 @@ Design for desktop first, then preserve usability at narrower widths:
   compression would reduce legibility.
 - Never force the entire page wider than the viewport. The individual data
   region may scroll.
-- Keep keyboard focus, selected state, labels, and scroll position visible.
+- Keep keyboard focus, selected state, any necessary visible labels, and scroll
+  position visible.
 
 ## Data and content constraints
 

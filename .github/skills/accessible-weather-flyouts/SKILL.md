@@ -32,15 +32,18 @@ or an already approved vendor.
 
 Flyouts should be minimal, calm, and unmistakably usable:
 
-- The trigger has a clear text label, selected value, and visible disclosure
-  indicator.
+- The trigger has a clear accessible name, selected value when applicable, and
+  visible disclosure indicator. A familiar, illustrative icon may replace the
+  visible text label when its meaning is clear in context; otherwise keep a
+  concise visible label alongside it. Never rely on a tooltip or decorative
+  icon alone for an accessible name.
 - Align the panel to the trigger without covering the trigger.
 - Reuse the active card background, text, border, radius, spacing, and focus
   tokens from `frontend/src/App.css`.
 - Prefer a subtle border and compact shadow. Avoid glass effects, oversized
   padding, or decorative motion that competes with the data.
-- Mark the selected option with more than color alone, such as a check mark plus
-  a distinct surface or weight.
+- Mark the selected option with more than color alone, such as a check mark
+  icon plus a distinct surface or weight. Keep the option's value readable.
 - Include an inline, concise empty state for searches or filters with no
   results.
 - For long lists, prefer a constrained scrollable panel over a page-level
