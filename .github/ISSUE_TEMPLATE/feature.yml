@@ -4,29 +4,62 @@ title: "[Feature]: "
 labels: ["enhancement"]
 body:
   - type: textarea
-    id: outcome
+    id: summary
     attributes:
-      label: Desired outcome
-      description: Describe the user or system outcome, not a prescribed implementation.
+      label: Feature summary
+      description: Give a concise overview of the capability being requested and the value it should provide.
+      placeholder: In one or two sentences, explain what feature is being requested.
     validations:
       required: true
   - type: textarea
-    id: acceptance
+    id: why
     attributes:
-      label: Acceptance criteria
-      description: Add observable, testable criteria.
+      label: Why
+      description: Who needs this, what problem they have today, and why it matters.
+      placeholder: Describe the users, their current problem, and the impact of leaving it unresolved.
+    validations:
+      required: true
+  - type: textarea
+    id: work-limit
+    attributes:
+      label: Work limit
+      description: What is in scope, what is explicitly out of scope, and which existing behavior must be preserved.
+      placeholder: |-
+        In scope:
+        Out of scope:
+        Must preserve:
+    validations:
+      required: true
+  - type: textarea
+    id: requested-behavior
+    attributes:
+      label: Requested behavior
+      description: What should change and what should stay the same. Include confirmed defaults, limits, and edge cases where they affect users.
+      placeholder: Describe the proposed user-visible behavior, including relevant defaults, limits, and edge cases.
+    validations:
+      required: true
+  - type: textarea
+    id: done-when
+    attributes:
+      label: Done when
+      description: Observable acceptance criteria a reviewer can mark pass or fail.
+      placeholder: Write a short checklist of pass/fail criteria.
+    validations:
+      required: true
+  - type: textarea
+    id: how-to-check
+    attributes:
+      label: How to check
+      description: Short, reproducible scenarios with sample inputs or data and expected outcomes. Cover the main flow and the edge cases that matter.
+      placeholder: |-
+        Scenario:
+        Steps or sample input:
+        Expected outcome:
     validations:
       required: true
   - type: input
     id: requirement
     attributes:
       label: Requirement ID
+      description: Optional link to an existing requirement in docs/requirements.
       placeholder: REQ-WEATHER-001
-  - type: textarea
-    id: constraints
-    attributes:
-      label: Constraints and dependencies
-  - type: textarea
-    id: alternatives
-    attributes:
-      label: Considered alternatives
